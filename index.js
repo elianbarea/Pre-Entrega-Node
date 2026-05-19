@@ -34,9 +34,7 @@ async function addProduct() {
 const title = process.argv[4];
 const price = Number(process.argv[5]);
 const category = process.argv[6];
-const description = process.argv[7];
-const image = process.argv[8];
-if(!title || Number.isNaN(price) || !category || !description || !image){
+if(!title || Number.isNaN(price) || !category){
     console.log("Faltan datos para agregar el producto");
     return;
 }
@@ -49,9 +47,7 @@ const response = await fetch("https://fakestoreapi.com/products",
         body: JSON.stringify({
             title: title,
             price: price,
-            description: description,
-            category: category,
-            image: image
+            category: category
         })
     });
 const data = await response.json();
